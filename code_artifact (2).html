@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ӨНЕР — Искусство находит своих | Арт-платформа Казахстана</title>
+  <!-- Google Fonts: Montserrat with crisp Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5EFE8',
+            'paper-hero': '#F3ECE3',
+            'paper-border': '#E4DBD0',
+            ink: '#1B1B1B',
+            'ink-muted': '#3D3B38',
+            terracotta: '#D4521E',
+            'terracotta-soft': '#E3845B',
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-paper: #F5EFE8;
+      --bg-hero: #F3ECE3;
+      --border-subtle: #E4DBD0;
+      --ink-primary: #1B1B1B;
+      --ink-muted: #3D3B38;
+      --terracotta: #D4521E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle organic paper grain overlay for authentic tactile print feel */
+    .paper-texture {
+      background-image: radial-gradient(rgba(27, 27, 27, 0.022) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Hero headline tight typographic lockup */
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.01;
+      color: #1B1B1B;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EFE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5C9BC;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1B1B1B;
+    }
+
+    /* Artwork card hover lift */
+    .art-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(27, 27, 27, 0.12);
+    }
+    .art-card canvas {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-card:hover canvas {
+      transform: scale(1.035);
+    }
+
+    /* Pill button transitions */
+    .btn-pill {
+      border-radius: 9999px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-pill:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink paper-texture selection:bg-terracotta selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#F3ECE3]/95 backdrop-blur-md border-b border-paper-border">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 h-[74px] sm:h-[82px] flex items-center justify-between">
+      <!-- Brand Logo "ӨНЕР" with distinctive geometric crossbar on Ө -->
+      <a href="#" class="flex items-center gap-2 group focus:outline-none" aria-label="ӨНЕР — На главную">
+        <svg width="96" height="28" viewBox="0 0 120 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Geometric Ө -->
+          <circle cx="15" cy="17" r="11.5" stroke="#1B1B1B" stroke-width="4.4" />
+          <line x1="2.5" y1="17" x2="27.5" y2="17" stroke="#1B1B1B" stroke-width="4.2" stroke-linecap="round" />
+          <!-- Н -->
+          <path d="M36 5.5V28.5M53 5.5V28.5M36 17H53" stroke="#1B1B1B" stroke-width="4.4" stroke-linecap="square" />
+          <!-- Е -->
+          <path d="M78 6H62.5V28H78M62.5 17H75.5" stroke="#1B1B1B" stroke-width="4.4" stroke-linecap="square" />
+          <!-- Р -->
+          <path d="M87.5 28.5V6H99.5C104.2 6 107.5 9 107.5 13.2C107.5 17.4 104.2 20.4 99.5 20.4H87.5" stroke="#1B1B1B" stroke-width="4.4" stroke-linecap="square" />
+        </svg>
+        <span class="sr-only">ӨНЕР</span>
+      </a>
+
+      <!-- Center Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 lg:gap-11 text-[14px] font-medium text-ink" aria-label="Основная навигация">
+        <a href="#authors" class="hover:text-terracotta transition-colors py-1">Авторы</a>
+        <a href="#market" class="hover:text-terracotta transition-colors py-1">Маркет</a>
+        <a href="#catalog" class="hover:text-terracotta transition-colors py-1">Каталог</a>
+        <a href="#about" class="hover:text-terracotta transition-colors py-1">О проекте</a>
+      </nav>
+
+      <!-- Right Controls: Search Icon, Cart Button, Pill Outlined "Войти" -->
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <!-- Search Button -->
+        <button
+          id="openSearchBtn"
+          type="button"
+          class="p-2.5 rounded-full text-ink hover:bg-black/5 transition-colors focus:outline-none cursor-pointer"
+          aria-label="Поиск по авторам и работам"
+          title="Поиск"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+          </svg>
+        </button>
+
+        <!-- Shopping Cart Trigger -->
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative p-2.5 rounded-full text-ink hover:bg-black/5 transition-colors focus:outline-none cursor-pointer"
+          aria-label="Корзина покупок"
+          title="Корзина"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l-1 13H7L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span
+            id="cartCountBadge"
+            class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-terracotta text-white text-[11px] font-bold flex items-center justify-center"
+          >0</span>
+        </button>
+
+        <!-- Pill Outlined Button "Войти" -->
+        <button
+          id="openLoginBtn"
+          type="button"
+          class="btn-pill border-[1.5px] border-ink text-ink hover:bg-ink hover:text-[#F5EFE8] px-5 sm:px-7 py-2 text-[13.5px] font-medium cursor-pointer"
+        >
+          Войти
+        </button>
+
+        <!-- Mobile Hamburger Trigger -->
+        <button
+          id="openMobileMenuBtn"
+          type="button"
+          class="md:hidden p-2 rounded-full text-ink hover:bg-black/5 focus:outline-none cursor-pointer"
+          aria-label="Открыть меню"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION (Self-contained sculptural collage matching reference)   -->
+  <!-- ===================================================================== -->
+  <section class="relative bg-paper-hero border-b border-paper-border overflow-hidden">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 pt-10 sm:pt-14 lg:pt-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+
+        <!-- Left Column: Stacked Headline, Subtitle, Dark Pill CTA -->
+        <div class="lg:col-span-5 z-10 pb-4 lg:pb-16">
+          <h1 class="hero-title text-[44px] sm:text-[60px] lg:text-[66px] mb-6 sm:mb-7">
+            Искусство<br />
+            находит<br />
+            своих.
+          </h1>
+
+          <p class="text-[15px] sm:text-[16px] leading-[1.55] text-ink-muted font-normal max-w-[390px] mb-8 sm:mb-10">
+            Открывай независимых авторов<br class="hidden sm:inline" />
+            Казахстана, знакомься с их творчеством<br class="hidden sm:inline" />
+            и находи работы, которые откликаются<br class="hidden sm:inline" />
+            именно тебе.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="#catalog"
+              class="btn-pill inline-flex items-center gap-3 bg-ink text-[#F5EFE8] hover:bg-terracotta px-7 sm:px-8 py-3.5 sm:py-4 text-[14px] font-medium shadow-sm"
+            >
+              <span>Перейти к каталогу</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Self-Contained Classical Bust & Terracotta Orbital Collage -->
+        <div class="lg:col-span-7 relative flex justify-center lg:justify-end items-end self-end">
+          <div class="relative w-full max-w-[650px] flex items-end justify-end select-none">
+            <canvas
+              id="heroSculptureCanvas"
+              width="820"
+              height="680"
+              class="w-full h-auto max-h-[510px] object-contain block"
+              aria-label="Скульптурный коллаж ӨНЕР: античный бюст, терракотовые лепестки и графитовая орбита"
+            ></canvas>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: "Избранные авторы" (Exact 4-card row matching screenshot)  -->
+  <!-- ===================================================================== -->
+  <section id="authors" class="py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14">
+
+      <!-- Section Header Row -->
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-7 sm:mb-9">
+        <h2 class="font-display font-bold text-[24px] sm:text-[30px] lg:text-[32px] tracking-[-0.025em] text-ink">
+          Избранные авторы
+        </h2>
+        <button
+          id="viewAllAuthorsBtn"
+          type="button"
+          class="inline-flex items-center gap-2 text-[14px] sm:text-[15px] font-medium text-ink hover:text-terracotta transition-colors group cursor-pointer"
+        >
+          <span>Смотреть все</span>
+          <svg class="transition-transform group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 4-Column Responsive Grid of Featured Authors -->
+      <div id="featuredAuthorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: "Каталог работ и авторский мерч"                           -->
+  <!-- ===================================================================== -->
+  <section id="catalog" class="py-12 sm:py-16 lg:py-20 border-t border-paper-border">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+        <div>
+          <span class="inline-block text-[12px] font-semibold uppercase tracking-[0.08em] text-terracotta mb-2">
+            Коллекция платформы
+          </span>
+          <h2 class="font-display font-bold text-[26px] sm:text-[32px] tracking-[-0.025em] text-ink">
+            Каталог работ и мерч
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="catalogFilters" class="flex flex-wrap items-center gap-2 sm:gap-2.5" role="tablist" aria-label="Фильтр каталога">
+          <button type="button" data-category="all" class="filter-pill btn-pill px-4 py-2 text-[13px] font-medium bg-ink text-[#F5EFE8] border border-ink cursor-pointer">
+            Все
+          </button>
+          <button type="button" data-category="painting" class="filter-pill btn-pill px-4 py-2 text-[13px] font-medium bg-transparent text-ink border border-ink/30 hover:border-ink cursor-pointer">
+            Живопись и графика
+          </button>
+          <button type="button" data-category="ceramics" class="filter-pill btn-pill px-4 py-2 text-[13px] font-medium bg-transparent text-ink border border-ink/30 hover:border-ink cursor-pointer">
+            Керамика
+          </button>
+          <button type="button" data-category="illustration" class="filter-pill btn-pill px-4 py-2 text-[13px] font-medium bg-transparent text-ink border border-ink/30 hover:border-ink cursor-pointer">
+            Иллюстрация
+          </button>
+          <button type="button" data-category="merch" class="filter-pill btn-pill px-4 py-2 text-[13px] font-medium bg-transparent text-ink border border-ink/30 hover:border-ink cursor-pointer">
+            Мерч и принты
+          </button>
+        </div>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: "Ближайшие арт-маркеты"                                    -->
+  <!-- ===================================================================== -->
+  <section id="market" class="py-12 sm:py-16 lg:py-20 border-t border-paper-border bg-[#F3ECE3]/65">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div>
+          <span class="inline-block text-[12px] font-semibold uppercase tracking-[0.08em] text-terracotta mb-2">
+            Офлайн-встречи и ярмарки
+          </span>
+          <h2 class="font-display font-bold text-[26px] sm:text-[32px] tracking-[-0.025em] text-ink">
+            Арт-маркеты Казахстана
+          </h2>
+        </div>
+        <p class="text-[14px] text-ink-muted max-w-[360px]">
+          Живое знакомство с художниками, лимитированные принты, керамика и лекции о современной культуре Казахстана.
+        </p>
+      </div>
+
+      <!-- Editorial Rows with 1px Borders -->
+      <div class="divide-y divide-paper-border border-y border-paper-border">
+        <!-- Market Item 1 -->
+        <div class="py-6 sm:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-terracotta/12 text-terracotta font-semibold text-[13px] w-fit">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span>14–15 декабря</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-[19px] sm:text-[21px] text-ink group-hover:text-terracotta transition-colors">
+                ӨНЕР Зимний Маркет: Тёплая форма
+              </h3>
+              <p class="text-[14px] text-ink-muted mt-1">
+                Алматы · Пространство «Дом на Барибаева 36» · 65+ локальных авторов
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 self-start lg:self-center">
+            <span class="text-[13.5px] font-medium text-ink-muted">Вход свободный</span>
+            <button
+              type="button"
+              data-market="ӨНЕР Зимний Маркет (Алматы, 14–15 декабря)"
+              class="market-rsvp-btn btn-pill border-[1.5px] border-ink text-ink hover:bg-ink hover:text-[#F5EFE8] px-5 py-2 text-[13.5px] font-medium cursor-pointer"
+            >
+              Записаться →
+            </button>
+          </div>
+        </div>
+
+        <!-- Market Item 2 -->
+        <div class="py-6 sm:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ink/8 text-ink font-semibold text-[13px] w-fit">
+              <span class="w-2 h-2 rounded-full bg-ink"></span>
+              <span>22 декабря</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-[19px] sm:text-[21px] text-ink group-hover:text-terracotta transition-colors">
+                Астана Графика & Зин-фест
+              </h3>
+              <p class="text-[14px] text-ink-muted mt-1">
+                Астана · Арт-кластер «Орта» · Эстампы, авторские книги, шелкография
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 self-start lg:self-center">
+            <span class="text-[13.5px] font-medium text-ink-muted">Вход по регистрации</span>
+            <button
+              type="button"
+              data-market="Астана Графика & Зин-фест (Астана, 22 декабря)"
+              class="market-rsvp-btn btn-pill border-[1.5px] border-ink text-ink hover:bg-ink hover:text-[#F5EFE8] px-5 py-2 text-[13.5px] font-medium cursor-pointer"
+            >
+              Записаться →
+            </button>
+          </div>
+        </div>
+
+        <!-- Market Item 3 -->
+        <div class="py-6 sm:py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 group">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ink/8 text-ink font-semibold text-[13px] w-fit">
+              <span class="w-2 h-2 rounded-full bg-ink"></span>
+              <span>18 января</span>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-[19px] sm:text-[21px] text-ink group-hover:text-terracotta transition-colors">
+                Степная Керамика и Ремесло
+              </h3>
+              <p class="text-[14px] text-ink-muted mt-1">
+                Шымкент · Центр современной культуры · Мастер-классы и шоурум
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 self-start lg:self-center">
+            <span class="text-[13.5px] font-medium text-ink-muted">Вход свободный</span>
+            <button
+              type="button"
+              data-market="Степная Керамика и Ремесло (Шымкент, 18 января)"
+              class="market-rsvp-btn btn-pill border-[1.5px] border-ink text-ink hover:bg-ink hover:text-[#F5EFE8] px-5 py-2 text-[13.5px] font-medium cursor-pointer"
+            >
+              Записаться →
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: "О проекте ӨНЕР" (Manifesto & Join as Artist)              -->
+  <!-- ===================================================================== -->
+  <section id="about" class="py-14 sm:py-20 border-t border-paper-border">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14">
+      <div class="rounded-[22px] bg-paper-hero border border-paper-border p-7 sm:p-12 lg:p-14 relative overflow-hidden">
+        <!-- Subtle decorative terracotta & charcoal geometry -->
+        <svg class="absolute -right-12 -bottom-12 w-72 h-72 opacity-90 pointer-events-none" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+          <path d="M180 250 C145 160, 80 110, 10 95 C25 180, 85 235, 180 250 Z" fill="#D4521E" fill-opacity="0.85" />
+          <circle cx="215" cy="215" r="78" fill="#1B1B1B" />
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block text-[12px] font-semibold uppercase tracking-[0.08em] text-terracotta mb-3">
+              О проекте
+            </span>
+            <h2 class="font-display font-extrabold text-[28px] sm:text-[36px] lg:text-[40px] leading-[1.08] tracking-[-0.03em] text-ink mb-5">
+              Соединяем независимых авторов Казахстана со зрителями и коллекционерами.
+            </h2>
+            <p class="text-[15.5px] leading-[1.6] text-ink-muted max-w-[580px] mb-8">
+              «ӨНЕР» создана для того, чтобы локальное искусство было видимым, доступным и живым. Мы помогаем художникам, графикам, керамистам и иллюстраторам из Алматы, Астаны, Шымкента, Караганды и других городов находить свою аудиторию без барьеров.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <button
+                id="openApplyModalBtn"
+                type="button"
+                class="btn-pill bg-ink text-[#F5EFE8] hover:bg-terracotta px-7 py-3.5 text-[14px] font-medium cursor-pointer"
+              >
+                Подать заявку как автор →
+              </button>
+              <a
+                href="#authors"
+                class="btn-pill border-[1.5px] border-ink text-ink hover:bg-ink hover:text-[#F5EFE8] px-6 py-3.5 text-[14px] font-medium"
+              >
+                Познакомиться с авторами
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5">
+            <div class="rounded-[16px] bg-paper/90 border border-paper-border p-5 sm:p-6">
+              <div class="font-display font-extrabold text-[30px] sm:text-[36px] tracking-[-0.03em] text-ink">140+</div>
+              <div class="text-[13.5px] text-ink-muted mt-1">Независимых авторов со всего Казахстана</div>
+            </div>
+            <div class="rounded-[16px] bg-paper/90 border border-paper-border p-5 sm:p-6">
+              <div class="font-display font-extrabold text-[30px] sm:text-[36px] tracking-[-0.03em] text-terracotta">860+</div>
+              <div class="text-[13.5px] text-ink-muted mt-1">Оригинальных работ, принтов и керамики</div>
+            </div>
+            <div class="rounded-[16px] bg-paper/90 border border-paper-border p-5 sm:p-6">
+              <div class="font-display font-extrabold text-[30px] sm:text-[36px] tracking-[-0.03em] text-ink">12</div>
+              <div class="text-[13.5px] text-ink-muted mt-1">Городов присутствия резидентов</div>
+            </div>
+            <div class="rounded-[16px] bg-paper/90 border border-paper-border p-5 sm:p-6">
+              <div class="font-display font-extrabold text-[30px] sm:text-[36px] tracking-[-0.03em] text-ink">0%</div>
+              <div class="text-[13.5px] text-ink-muted mt-1">Скрытых комиссий для молодых художников</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-paper-border bg-paper-hero py-10 sm:py-12">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-10 lg:px-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <a href="#" class="font-display font-extrabold text-[22px] tracking-[-0.04em] text-ink">ӨНЕР</a>
+        <p class="text-[13.5px] text-ink-muted mt-1.5">Искусство находит своих · Арт-платформа Казахстана</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-[14px] font-medium text-ink">
+        <a href="#authors" class="hover:text-terracotta transition-colors">Авторы</a>
+        <a href="#market" class="hover:text-terracotta transition-colors">Маркет</a>
+        <a href="#catalog" class="hover:text-terracotta transition-colors">Каталог</a>
+        <a href="#about" class="hover:text-terracotta transition-colors">О проекте</a>
+      </div>
+
+      <div class="text-[13px] text-ink-muted">
+        © 2026 ӨНЕР Казахстан. Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODALS & DRAWERS                                          -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. SEARCH MODAL -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4 bg-ink/40 backdrop-blur-xs">
+    <div class="w-full max-w-[640px] rounded-[20px] bg-paper border border-paper-border shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-paper-border flex items-center gap-3">
+        <svg class="text-ink-muted shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20.5" y1="20.5" x2="16.35" y2="16.35"></line>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Имя автора, город (Алматы, Астана), техника или название..."
+          class="w-full bg-transparent text-[15.5px] text-ink placeholder:text-ink-muted/60 focus:outline-none"
+        />
+        <button id="closeSearchBtn" type="button" class="p-1.5 rounded-full hover:bg-black/5 text-ink" aria-label="Закрыть поиск">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="searchResults" class="max-h-[380px] overflow-y-auto p-4 sm:p-5 space-y-3">
+        <!-- Live search results -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. AUTHOR PORTFOLIO MODAL -->
+  <div id="authorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
+    <div class="w-full max-w-[740px] max-h-[90vh] overflow-y-auto rounded-[22px] bg-paper border border-paper-border shadow-2xl p-6 sm:p-8 relative">
+      <button id="closeAuthorModalBtn" type="button" class="absolute top-5 right-5 p-2 rounded-full border border-paper-border hover:bg-ink hover:text-white transition-colors cursor-pointer" aria-label="Закрыть портфолио">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="authorModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 3. ARTWORK QUICK-VIEW MODAL -->
+  <div id="artworkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
+    <div class="w-full max-w-[680px] max-h-[90vh] overflow-y-auto rounded-[22px] bg-paper border border-paper-border shadow-2xl p-6 sm:p-8 relative">
+      <button id="closeArtworkModalBtn" type="button" class="absolute top-5 right-5 p-2 rounded-full border border-paper-border hover:bg-ink hover:text-white transition-colors cursor-pointer" aria-label="Закрыть окно">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="artworkModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 4. SHOPPING CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-ink/40 backdrop-blur-xs">
+    <div class="w-full max-w-[420px] h-full bg-paper border-l border-paper-border shadow-2xl flex flex-col justify-between p-6">
+      <div class="flex items-center justify-between pb-4 border-b border-paper-border">
+        <h3 class="font-display font-bold text-[20px] text-ink">Корзина работ</h3>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-full hover:bg-black/5 text-ink cursor-pointer" aria-label="Закрыть корзину">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="cartItemsList" class="flex-1 overflow-y-auto py-4 space-y-4">
+        <!-- Cart items rendered dynamically -->
+      </div>
+
+      <div class="pt-4 border-t border-paper-border space-y-4">
+        <div class="flex items-center justify-between text-[16px] font-bold">
+          <span>Итого:</span>
+          <span id="cartTotalAmount">0 ₸</span>
+        </div>
+        <button
+          id="checkoutBtn"
+          type="button"
+          class="btn-pill w-full bg-ink text-[#F5EFE8] hover:bg-terracotta py-3.5 text-[14.5px] font-medium cursor-pointer disabled:opacity-40"
+        >
+          Оформить заказ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. LOGIN / AUTHOR APPLICATION MODAL -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-xs">
+    <div class="w-full max-w-[440px] rounded-[22px] bg-paper border border-paper-border shadow-2xl p-6 sm:p-8 relative">
+      <button id="closeAuthModalBtn" type="button" class="absolute top-5 right-5 p-2 rounded-full hover:bg-black/5 text-ink cursor-pointer" aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 6. MOBILE NAVIGATION DRAWER -->
+  <div id="mobileMenuDrawer" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs md:hidden">
+    <div class="w-full max-w-[300px] h-full bg-paper border-r border-paper-border p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-paper-border">
+          <span class="font-display font-extrabold text-[22px] tracking-[-0.04em]">ӨНЕР</span>
+          <button id="closeMobileMenuBtn" type="button" class="p-2 rounded-full hover:bg-black/5" aria-label="Закрыть меню">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-4 mt-6 text-[17px] font-medium">
+          <a href="#authors" class="mobile-nav-link py-1.5 hover:text-terracotta">Авторы</a>
+          <a href="#market" class="mobile-nav-link py-1.5 hover:text-terracotta">Маркет</a>
+          <a href="#catalog" class="mobile-nav-link py-1.5 hover:text-terracotta">Каталог</a>
+          <a href="#about" class="mobile-nav-link py-1.5 hover:text-terracotta">О проекте</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-paper-border">
+        <button id="mobileLoginBtn" type="button" class="btn-pill w-full border-[1.5px] border-ink py-2.5 text-[14.5px] font-medium">
+          Войти в кабинет
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 rounded-full bg-ink text-[#F5EFE8] px-5 py-3 text-[13.5px] font-medium shadow-xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+    <span id="toastText">Уведомление</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ARTWORK RENDERERS, DATA & INTERACTIVE FUNCTIONALITY       -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 1. HERO SCULPTURAL COLLAGE RENDERER
+     * Renders the classical marble bust, terracotta organic petals, delicate peach contour lines,
+     * dark charcoal bottom-right shape, and tilted black elliptical orbit ring matching the reference.
+     */
+    function renderHeroSculpture() {
+      const canvas = document.getElementById('heroSculptureCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // --- 1. DELICATE WARM PEACH CONTOUR OUTLINES BEHIND ---
+      ctx.save();
+      ctx.strokeStyle = 'rgba(218, 162, 126, 0.45)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(220, 310);
+      ctx.bezierCurveTo(130, 290, 60, 240, 35, 195);
+      ctx.bezierCurveTo(105, 195, 185, 225, 250, 275);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(540, 175);
+      ctx.bezierCurveTo(630, 115, 710, 105, 755, 130);
+      ctx.bezierCurveTo(730, 185, 650, 225, 560, 235);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(575, 385);
+      ctx.bezierCurveTo(665, 380, 735, 405, 770, 445);
+      ctx.bezierCurveTo(705, 465, 630, 455, 565, 425);
+      ctx.stroke();
+      ctx.restore();
+
+      // --- 2. TERRACOTTA-ORANGE ORGANIC PETAL SHAPES ---
+      ctx.save();
+      ctx.fillStyle = '#D4521E';
+
+      // Top-left large sweeping leaf/petal
+      ctx.beginPath();
+      ctx.moveTo(395, 240);
+      ctx.bezierCurveTo(340, 120, 245, 38, 155, 18);
+      ctx.bezierCurveTo(140, 125, 185, 228, 345, 295);
+      ctx.closePath();
+      ctx.fill();
+
+      // Middle-left horizontal petal
+      ctx.beginPath();
+      ctx.moveTo(365, 300);
+      ctx.bezierCurveTo(265, 270, 170, 290, 118, 348);
+      ctx.bezierCurveTo(182, 412, 278, 415, 385, 355);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lower-left sweeping terracotta curve behind bust
+      ctx.beginPath();
+      ctx.moveTo(390, 365);
+      ctx.bezierCurveTo(265, 420, 195, 520, 205, 645);
+      ctx.bezierCurveTo(315, 655, 430, 610, 520, 515);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // --- 3. DARK CHARCOAL ORGANIC SHAPE IN BOTTOM-RIGHT ---
+      ctx.save();
+      ctx.fillStyle = '#1B1B1B';
+      ctx.beginPath();
+      ctx.moveTo(615, 680);
+      ctx.bezierCurveTo(595, 535, 655, 435, 775, 405);
+      ctx.lineTo(820, 405);
+      ctx.lineTo(820, 680);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // --- 4. BACK HALF OF BLACK ELLIPTICAL ORBIT RING (Behind neck & ear) ---
+      ctx.save();
+      ctx.translate(475, 435);
+      ctx.rotate(-0.44);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 285, 78, 0, Math.PI * 0.92, Math.PI * 1.98);
+      ctx.strokeStyle = '#1B1B1B';
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+      ctx.restore();
+
+      // Helper for smooth marble gradients
+      function marbleGrad(x1, y1, x2, y2, stops) {
+        const g = ctx.createLinearGradient(x1, y1, x2, y2);
+        stops.forEach(([pos, col]) => g.addColorStop(pos, col));
+        return g;
+      }
+
+      // --- 5. CLASSICAL MARBLE BUST (Scaled & positioned to match reference) ---
+      ctx.save();
+      ctx.translate(45, -18);
+      ctx.scale(0.82, 0.82);
+
+      // A. Chest & Shoulders
+      ctx.beginPath();
+      ctx.moveTo(185, 855);
+      ctx.bezierCurveTo(180, 765, 225, 705, 315, 675);
+      ctx.lineTo(335, 540);
+      ctx.lineTo(500, 545);
+      ctx.bezierCurveTo(530, 635, 595, 695, 645, 790);
+      ctx.lineTo(625, 855);
+      ctx.closePath();
+      ctx.fillStyle = marbleGrad(200, 600, 620, 840, [
+        [0, '#ECE5DD'],
+        [0.38, '#DDD4CA'],
+        [0.72, '#B6ACA1'],
+        [1, '#7F766D'],
+      ]);
+      ctx.fill();
+
+      // Collarbone sculptural ridge
+      ctx.beginPath();
+      ctx.moveTo(245, 755);
+      ctx.quadraticCurveTo(365, 730, 425, 758);
+      ctx.quadraticCurveTo(505, 725, 590, 748);
+      ctx.strokeStyle = 'rgba(92, 84, 76, 0.34)';
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Right chest shadow plane
+      ctx.beginPath();
+      ctx.moveTo(445, 650);
+      ctx.bezierCurveTo(515, 685, 570, 755, 590, 855);
+      ctx.lineTo(625, 855);
+      ctx.bezierCurveTo(610, 745, 545, 665, 485, 610);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(65, 59, 53, 0.26)';
+      ctx.fill();
+
+      // B. Neck Column
+      ctx.beginPath();
+      ctx.moveTo(320, 460);
+      ctx.bezierCurveTo(322, 555, 310, 630, 285, 695);
+      ctx.lineTo(510, 705);
+      ctx.bezierCurveTo(490, 615, 490, 530, 500, 455);
+      ctx.closePath();
+      ctx.fillStyle = marbleGrad(310, 470, 505, 665, [
+        [0, '#E1D8CE'],
+        [0.45, '#C9BFB4'],
+        [0.82, '#9B9187'],
+        [1, '#797067'],
+      ]);
+      ctx.fill();
+
+      // Diagonal sternocleidomastoid muscle fold
+      ctx.beginPath();
+      ctx.moveTo(335, 510);
+      ctx.quadraticCurveTo(385, 595, 418, 695);
+      ctx.strokeStyle = 'rgba(72, 65, 58, 0.34)';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+
+      // Chin cast shadow
+      ctx.beginPath();
+      ctx.moveTo(355, 465);
+      ctx.quadraticCurveTo(435, 520, 505, 470);
+      ctx.quadraticCurveTo(465, 552, 370, 525);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(55, 49, 44, 0.40)';
+      ctx.fill();
+
+      // C. Classical Head & Three-Quarter Profile
+      ctx.beginPath();
+      ctx.moveTo(295, 220);
+      ctx.bezierCurveTo(275, 305, 288, 395, 335, 455);
+      ctx.bezierCurveTo(382, 500, 458, 506, 510, 480);
+      ctx.bezierCurveTo(535, 470, 536, 452, 526, 440);
+      ctx.bezierCurveTo(542, 428, 542, 412, 528, 402);
+      ctx.lineTo(530, 384);
+      ctx.lineTo(566, 368);
+      ctx.bezierCurveTo(572, 362, 570, 352, 562, 338);
+      ctx.lineTo(535, 252);
+      ctx.bezierCurveTo(534, 202, 505, 165, 442, 155);
+      ctx.bezierCurveTo(365, 148, 312, 175, 295, 220);
+      ctx.closePath();
+      ctx.fillStyle = marbleGrad(295, 180, 562, 470, [
+        [0, '#D9D0C6'],
+        [0.42, '#ECE5DD'],
+        [0.72, '#D5CBC0'],
+        [1, '#A0958A'],
+      ]);
+      ctx.fill();
+
+      // Cheekbone highlight & shadow
+      const cheekGrad = ctx.createRadialGradient(458, 335, 14, 458, 335, 120);
+      cheekGrad.addColorStop(0, 'rgba(255, 252, 248, 0.55)');
+      cheekGrad.addColorStop(0.65, 'rgba(205, 195, 184, 0.12)');
+      cheekGrad.addColorStop(1, 'rgba(95, 86, 78, 0.24)');
+      ctx.fillStyle = cheekGrad;
+      ctx.fill();
+
+      // Brow ridge
+      ctx.beginPath();
+      ctx.moveTo(425, 262);
+      ctx.quadraticCurveTo(478, 246, 538, 254);
+      ctx.quadraticCurveTo(558, 256, 564, 264);
+      ctx.strokeStyle = 'rgba(68, 61, 55, 0.58)';
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      // Left eye
+      ctx.beginPath();
+      ctx.ellipse(468, 282, 21, 9.5, -0.06, 0, Math.PI * 2);
+      ctx.fillStyle = '#F3EDE6';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(65, 58, 52, 0.65)';
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(474, 282, 7, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(65, 58, 52, 0.55)';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // Right eye
+      ctx.beginPath();
+      ctx.ellipse(544, 280, 13.5, 8.5, 0.08, 0, Math.PI * 2);
+      ctx.fillStyle = '#E5DDD4';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(65, 58, 52, 0.65)';
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Nose bridge highlight & nostril
+      ctx.beginPath();
+      ctx.moveTo(534, 258);
+      ctx.lineTo(560, 356);
+      ctx.strokeStyle = 'rgba(255, 253, 250, 0.72)';
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(545, 368, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(60, 53, 47, 0.55)';
+      ctx.fill();
+
+      // Lips
+      ctx.beginPath();
+      ctx.moveTo(498, 418);
+      ctx.quadraticCurveTo(516, 410, 534, 416);
+      ctx.quadraticCurveTo(518, 426, 498, 418);
+      ctx.fillStyle = 'rgba(112, 102, 93, 0.58)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(500, 426);
+      ctx.quadraticCurveTo(518, 435, 531, 425);
+      ctx.strokeStyle = 'rgba(72, 64, 58, 0.55)';
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      // Ear
+      ctx.beginPath();
+      ctx.ellipse(332, 330, 21, 36, -0.15, 0, Math.PI * 2);
+      ctx.fillStyle = '#D5CBC0';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(82, 74, 67, 0.45)';
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      // D. Voluminous Marble Curls with Warm Terracotta Reflection on Left Locks
+      const curls = [
+        { x: 285, y: 242, r: 35, warm: true },
+        { x: 272, y: 194, r: 39, warm: true },
+        { x: 294, y: 146, r: 41, warm: true },
+        { x: 336, y: 114, r: 43, warm: false },
+        { x: 388, y: 100, r: 44, warm: false },
+        { x: 440, y: 110, r: 41, warm: false },
+        { x: 484, y: 134, r: 37, warm: false },
+        { x: 515, y: 168, r: 31, warm: false },
+        { x: 328, y: 168, r: 37, warm: true },
+        { x: 378, y: 152, r: 39, warm: false },
+        { x: 430, y: 156, r: 37, warm: false },
+        { x: 474, y: 178, r: 31, warm: false },
+        { x: 304, y: 214, r: 33, warm: false },
+        { x: 350, y: 204, r: 33, warm: false },
+        { x: 288, y: 288, r: 27, warm: false },
+        { x: 296, y: 336, r: 25, warm: false },
+      ];
+
+      curls.forEach((c, idx) => {
+        const g = ctx.createRadialGradient(c.x - c.r * 0.28, c.y - c.r * 0.28, c.r * 0.12, c.x, c.y, c.r);
+        if (c.warm) {
+          g.addColorStop(0, '#F5E1D2');
+          g.addColorStop(0.55, '#DCAA8B');
+          g.addColorStop(1, '#8C7466');
+        } else {
+          g.addColorStop(0, '#F5F0EA');
+          g.addColorStop(0.55, '#CFC6BC');
+          g.addColorStop(1, '#7D746B');
+        }
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(c.x + 2, c.y + 2, c.r * 0.56, idx * 0.6, idx * 0.6 + Math.PI * 1.35);
+        ctx.strokeStyle = 'rgba(66, 59, 53, 0.44)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      });
+
+      ctx.restore();
+
+      // --- 6. FRONT HALF OF BLACK ELLIPTICAL ORBIT RING (Crossing in front of bust) ---
+      ctx.save();
+      ctx.translate(475, 435);
+      ctx.rotate(-0.44);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 285, 78, 0, -0.02, Math.PI * 0.94);
+      ctx.strokeStyle = '#1B1B1B';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /**
+     * 2. PROCEDURAL MUSEUM-GRADE ARTWORK GENERATOR
+     * Renders the exact 4 featured artworks visible at the bottom of the reference screenshot,
+     * plus curated Kazakh contemporary artworks & merch for the catalog.
+     */
+    function paintArtworkToCanvas(canvas, type) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (type === 'abstract-impasto') {
+        // Card 1 in reference: Vibrant orange, cobalt blue, violet, golden yellow & teal abstract blocks
+        ctx.fillStyle = '#E66B27';
+        ctx.fillRect(0, 0, w, h);
+
+        const patches = [
+          { pts: [[0, 0], [w * 0.35, 0], [w * 0.25, h * 0.55], [0, h * 0.45]], col: '#3B56C4' },
+          { pts: [[w * 0.28, 0], [w * 0.62, 0], [w * 0.52, h * 0.48], [w * 0.22, h * 0.38]], col: '#F28C28' },
+          { pts: [[w * 0.56, 0], [w, 0], [w, h * 0.42], [w * 0.66, h * 0.36]], col: '#4F63D2' },
+          { pts: [[w * 0.18, h * 0.32], [w * 0.48, h * 0.26], [w * 0.42, h * 0.72], [w * 0.12, h * 0.68]], col: '#7952B3' },
+          { pts: [[w * 0.44, h * 0.28], [w * 0.74, h * 0.22], [w * 0.68, h * 0.68], [w * 0.38, h * 0.65]], col: '#2D6A7E' },
+          { pts: [[w * 0.68, h * 0.25], [w, h * 0.2], [w, h * 0.75], [w * 0.64, h * 0.66]], col: '#F49D1A' },
+          { pts: [[0, h * 0.42], [w * 0.24, h * 0.48], [w * 0.2, h], [0, h]], col: '#D94E34' },
+          { pts: [[w * 0.18, h * 0.62], [w * 0.55, h * 0.56], [w * 0.48, h], [w * 0.14, h]], col: '#F6AA1C' },
+          { pts: [[w * 0.46, h * 0.62], [w * 0.78, h * 0.58], [w * 0.72, h], [w * 0.42, h]], col: '#2F48B8' },
+          { pts: [[w * 0.72, h * 0.58], [w, h * 0.54], [w, h], [w * 0.68, h]], col: '#E85D2A' },
+        ];
+
+        patches.forEach((p) => {
+          ctx.beginPath();
+          p.pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+          ctx.closePath();
+          ctx.fillStyle = p.col;
+          ctx.fill();
+        });
+
+        for (let i = 0; i < 42; i++) {
+          const sx = (i * 73) % w;
+          const sy = (i * 41) % h;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(((i % 7) - 3) * 0.22);
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 224, 130, 0.28)' : i % 2 === 0 ? 'rgba(43, 68, 178, 0.28)' : 'rgba(235, 92, 38, 0.32)';
+          ctx.fillRect(-26, -9, 52, 18);
+          ctx.restore();
+        }
+      } else if (type === 'kazakh-linocut') {
+        // Card 2 in reference: Expressive black-and-white ink & linocut illustration
+        ctx.fillStyle = '#EFECE6';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#181818';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(w * 0.26, 0);
+        ctx.bezierCurveTo(w * 0.34, h * 0.3, w * 0.16, h * 0.55, w * 0.29, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w, 0);
+        ctx.lineTo(w * 0.72, 0);
+        ctx.bezierCurveTo(w * 0.64, h * 0.32, w * 0.82, h * 0.62, w * 0.69, h);
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.44, w * 0.15, 0, Math.PI * 2);
+        ctx.fillStyle = '#181818';
+        ctx.fill();
+
+        ctx.fillStyle = '#EFECE6';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.47, w * 0.085, h * 0.14, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#181818';
+        ctx.beginPath();
+        ctx.arc(w * 0.468, h * 0.44, 6.5, 0, Math.PI * 2);
+        ctx.arc(w * 0.532, h * 0.44, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#EFECE6';
+        ctx.lineWidth = 3.2;
+        for (let i = 0; i < 16; i++) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.05 + (i % 4) * 18, h * 0.12 + i * 14);
+          ctx.quadraticCurveTo(w * 0.14, h * 0.18 + i * 14, w * 0.22, h * 0.1 + i * 14);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(w * 0.76 + (i % 3) * 16, h * 0.15 + i * 14);
+          ctx.quadraticCurveTo(w * 0.86, h * 0.22 + i * 14, w * 0.95, h * 0.14 + i * 14);
+          ctx.stroke();
+        }
+      } else if (type === 'stoneware-ceramics') {
+        // Card 3 in reference: Three handmade speckled beige stoneware ceramic vessels
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#DCD3C8');
+        bg.addColorStop(0.72, '#D3C8BC');
+        bg.addColorStop(0.73, '#C5B8A9');
+        bg.addColorStop(1, '#B8AA9A');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        function drawPot(cx, bottomY, topW, midW, botW, potH, hueShift) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(cx + 8, bottomY + 3, botW * 0.65, 9, 0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(65, 55, 45, 0.22)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(cx - topW / 2, bottomY - potH);
+          ctx.bezierCurveTo(cx - midW / 2, bottomY - potH * 0.55, cx - midW / 2, bottomY - potH * 0.2, cx - botW / 2, bottomY);
+          ctx.lineTo(cx + botW / 2, bottomY);
+          ctx.bezierCurveTo(cx + midW / 2, bottomY - potH * 0.2, cx + midW / 2, bottomY - potH * 0.55, cx + topW / 2, bottomY - potH);
+          ctx.closePath();
+
+          const g = ctx.createLinearGradient(cx - midW / 2, 0, cx + midW / 2, 0);
+          g.addColorStop(0, hueShift ? '#D8C7B4' : '#DFCFC0');
+          g.addColorStop(0.35, hueShift ? '#C7B29B' : '#CEBBA6');
+          g.addColorStop(0.8, '#A9947E');
+          g.addColorStop(1, '#8F7B66');
+          ctx.fillStyle = g;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.ellipse(cx, bottomY - potH, topW / 2, 6, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#9E8973';
+          ctx.fill();
+
+          for (let s = 0; s < 35; s++) {
+            const sx = cx - midW * 0.36 + ((s * 29) % (midW * 0.72));
+            const sy = bottomY - potH + 14 + ((s * 37) % (potH - 22));
+            ctx.fillStyle = s % 5 === 0 ? 'rgba(62, 74, 82, 0.55)' : 'rgba(72, 58, 44, 0.32)';
+            ctx.beginPath();
+            ctx.arc(sx, sy, s % 5 === 0 ? 2.4 : 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        drawPot(w * 0.5, h * 0.84, 92, 98, 66, h * 0.62, false);
+        drawPot(w * 0.27, h * 0.87, 74, 92, 62, h * 0.44, true);
+        drawPot(w * 0.71, h * 0.88, 64, 72, 50, h * 0.34, false);
+      } else if (type === 'steppe-landscape') {
+        // Card 4 in reference: Atmospheric oil landscape of Kazakh mountains, valley & river
+        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.58);
+        sky.addColorStop(0, '#B9C4CD');
+        sky.addColorStop(0.55, '#DFD7CD');
+        sky.addColorStop(1, '#E8CFC0');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.52);
+        ctx.lineTo(w * 0.16, h * 0.36);
+        ctx.lineTo(w * 0.34, h * 0.44);
+        ctx.lineTo(w * 0.52, h * 0.31);
+        ctx.lineTo(w * 0.72, h * 0.41);
+        ctx.lineTo(w * 0.88, h * 0.33);
+        ctx.lineTo(w, h * 0.42);
+        ctx.lineTo(w, h * 0.62);
+        ctx.lineTo(0, h * 0.62);
+        ctx.closePath();
+        ctx.fillStyle = '#8F9AA6';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.48);
+        ctx.quadraticCurveTo(w * 0.24, h * 0.42, w * 0.46, h * 0.58);
+        ctx.lineTo(0, h * 0.75);
+        ctx.closePath();
+        ctx.fillStyle = '#8B6D4B';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w, h * 0.45);
+        ctx.quadraticCurveTo(w * 0.72, h * 0.44, w * 0.52, h * 0.59);
+        ctx.lineTo(w, h * 0.76);
+        ctx.closePath();
+        ctx.fillStyle = '#7A6248';
+        ctx.fill();
+
+        ctx.fillStyle = '#5D6348';
+        ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.48, h * 0.58);
+        ctx.bezierCurveTo(w * 0.44, h * 0.68, w * 0.62, h * 0.76, w * 0.36, h);
+        ctx.lineTo(w * 0.62, h);
+        ctx.bezierCurveTo(w * 0.72, h * 0.78, w * 0.52, h * 0.68, w * 0.51, h * 0.58);
+        ctx.closePath();
+        ctx.fillStyle = '#C7D2DA';
+        ctx.fill();
+
+        ctx.fillStyle = '#3B422E';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.72);
+        ctx.quadraticCurveTo(w * 0.28, h * 0.78, w * 0.38, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w, h * 0.7);
+        ctx.quadraticCurveTo(w * 0.74, h * 0.78, w * 0.62, h);
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fill();
+      } else if (type === 'terracotta-geometry') {
+        ctx.fillStyle = '#EFE6DA';
+        ctx.fillRect(0, 0, w, h);
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.46, Math.min(w, h) * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = '#D4521E';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(w * 0.15, h * 0.82);
+        ctx.lineTo(w * 0.5, h * 0.38);
+        ctx.lineTo(w * 0.85, h * 0.82);
+        ctx.closePath();
+        ctx.fillStyle = '#1B1B1B';
+        ctx.fill();
+      } else if (type === 'nomad-tote') {
+        ctx.fillStyle = '#E6DDD1';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#CFC3B3';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.28, 42, Math.PI, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#F7F2EB';
+        ctx.fillRect(w * 0.28, h * 0.28, w * 0.44, h * 0.56);
+        ctx.strokeStyle = '#D6CBBF';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(w * 0.28, h * 0.28, w * 0.44, h * 0.56);
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.54, 34, 0, Math.PI * 2);
+        ctx.fillStyle = '#D4521E';
+        ctx.fill();
+        ctx.fillStyle = '#1B1B1B';
+        ctx.font = '800 18px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ӨНЕР', w * 0.5, h * 0.72);
+      } else if (type === 'silk-scarf') {
+        ctx.fillStyle = '#1B1B1B';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#D4521E';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(26, 26, w - 52, h - 52);
+        ctx.strokeStyle = '#F5EFE8';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(46, 46, w - 92, h - 92);
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, 58, 0, Math.PI * 2);
+        ctx.fillStyle = '#D4521E';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, 24, 0, Math.PI * 2);
+        ctx.fillStyle = '#F5EFE8';
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#E4DAD0';
+        ctx.fillRect(0, 0, w, h);
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.52, 68, 0, Math.PI);
+        ctx.fillStyle = '#2B2927';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.52, 68, 14, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#D4521E';
+        ctx.fill();
+      }
+    }
+
+    /**
+     * 3. PLATFORM DATA (Authors, Artworks & Merch)
+     */
+    const AUTHORS = [
+      {
+        id: 'aigerim',
+        name: 'Айгерим Сагымбаева',
+        city: 'Алматы',
+        medium: 'Абстрактная живопись',
+        artType: 'abstract-impasto',
+        worksCount: 18,
+        bio: 'Художница-колорист из Алматы. Исследует взаимодействие тёплого степного солнца и ультрамариновых теней предгорий Заилийского Алатау через плотный мастихиновый мазок.',
+        exhibitions: ['Персональная выставка «Цвет и тишина», Esentai Gallery (2025)', 'Групповой проект «Новая волна», Алматы (2026)'],
+      },
+      {
+        id: 'daniyar',
+        name: 'Данияр Кенжебаев',
+        city: 'Астана',
+        medium: 'Графика и линогравюра',
+        artType: 'kazakh-linocut',
+        worksCount: 24,
+        bio: 'График и иллюстратор из Астаны. Работает в технике ручной линогравюры и туши, переосмысляя архаичные образы номадов и поэтику казахского эпоса в резком монохроме.',
+        exhibitions: ['Биеннале печатной графики, Астана (2025)', 'Резиденция «Орта», каталог эстампов (2026)'],
+      },
+      {
+        id: 'madina',
+        name: 'Мадина Оспанова',
+        city: 'Алматы',
+        medium: 'Авторская керамика',
+        artType: 'stoneware-ceramics',
+        worksCount: 31,
+        bio: 'Керамист и основательница мастерской «Топырақ». Создаёт тактильные сосуды из шамотной глины с природными вкраплениями и минималистичными ботаническими штампами.',
+        exhibitions: ['Маркет «Тёплая форма», Алматы (2025)', 'Выставка ремесла и дизайна Qazaq Craft (2026)'],
+      },
+      {
+        id: 'timur',
+        name: 'Тимур Ахметов',
+        city: 'Шымкент',
+        medium: 'Пейзаж и масло',
+        artType: 'steppe-landscape',
+        worksCount: 14,
+        bio: 'Живописец-пленэрист из Шымкента. Пишет тихие предгорные долины, извилистые реки и вечерний свет южного Казахстана в традиции лирического реализма.',
+        exhibitions: ['Пленэр «Тропами Аксу-Жабаглы» (2025)', 'Осенний салон Союза художников (2025)'],
+      },
+    ];
+
+    const CATALOG_ITEMS = [
+      {
+        id: 'work-1',
+        title: 'Симфония предгорий №4',
+        artist: 'Айгерим Сагымбаева',
+        city: 'Алматы',
+        category: 'painting',
+        categoryLabel: 'Живопись и графика',
+        artType: 'abstract-impasto',
+        dimensions: '80 × 60 см, холст, масло',
+        price: 145000,
+        description: 'Фактурная работа мастихином, построенная на контрасте терракотово-оранжевых и глубоких кобальтовых плоскостей.',
+      },
+      {
+        id: 'work-2',
+        title: 'Хранитель степи (Тираж 12/25)',
+        artist: 'Данияр Кенжебаев',
+        city: 'Астана',
+        category: 'illustration',
+        categoryLabel: 'Иллюстрация',
+        artType: 'kazakh-linocut',
+        dimensions: '50 × 40 см, хлопковая бумага 300 г/м²',
+        price: 42000,
+        description: 'Ручной оттиск с линолеума, подписанный и пронумерованный автором. Глубокий бархатный чёрный пигмент.',
+      },
+      {
+        id: 'work-3',
+        title: 'Сет из трёх сосудов «Самал»',
+        artist: 'Мадина Оспанова',
+        city: 'Алматы',
+        category: 'ceramics',
+        categoryLabel: 'Керамика',
+        artType: 'stoneware-ceramics',
+        dimensions: 'Высота 24, 17 и 12 см, шамот',
+        price: 68000,
+        description: 'Ручная лепка, высокотемпературный обжиг 1220°C. Внутренняя поверхность покрыта матовой прозрачной глазурью.',
+      },
+      {
+        id: 'work-4',
+        title: 'Вечерняя долина у реки',
+        artist: 'Тимур Ахметов',
+        city: 'Шымкент',
+        category: 'painting',
+        categoryLabel: 'Живопись и графика',
+        artType: 'steppe-landscape',
+        dimensions: '70 × 50 см, холст на подрамнике, масло',
+        price: 120000,
+        description: 'Этюдная работа, написанная с натуры на закате в предгорьях Южного Казахстана.',
+      },
+      {
+        id: 'work-5',
+        title: 'Солнце над горизонтом',
+        artist: 'Айгерим Сагымбаева',
+        city: 'Алматы',
+        category: 'merch',
+        categoryLabel: 'Мерч и принты',
+        artType: 'terracotta-geometry',
+        dimensions: '42 × 30 см, жикле-принт',
+        price: 28000,
+        description: 'Минималистичная композиция в фирменной палитре платформы: тёплая бумага, графит и терракота.',
+      },
+      {
+        id: 'work-6',
+        title: 'Шоппер плотный «ӨНЕР»',
+        artist: 'Мерч платформы × Данияр К.',
+        city: 'Алматы / Астана',
+        category: 'merch',
+        categoryLabel: 'Мерч и принты',
+        artType: 'nomad-tote',
+        dimensions: '40 × 36 × 10 см, 100% органический хлопок 340 г',
+        price: 14500,
+        description: 'Вместительная сумка для скетчбуков и покупок с арт-маркета. Шелкография вручную в Алматы.',
+      },
+      {
+        id: 'work-7',
+        title: 'Шёлковый платок «Ою-Орбита»',
+        artist: 'Мадина Оспанова',
+        city: 'Алматы',
+        category: 'merch',
+        categoryLabel: 'Мерч и принты',
+        artType: 'silk-scarf',
+        dimensions: '70 × 70 см, натуральный шёлк-твил',
+        price: 36000,
+        description: 'Лимитированный тираж 50 экземпляров с обработкой края вручную и подарочной коробкой.',
+      },
+      {
+        id: 'work-8',
+        title: 'Пиала для чая «Терракота»',
+        artist: 'Мадина Оспанова',
+        city: 'Алматы',
+        category: 'ceramics',
+        categoryLabel: 'Керамика',
+        artType: 'ceramic-bowl',
+        dimensions: 'Объём 220 мл, каменная масса',
+        price: 16000,
+        description: 'Контраст тёмной матовой внешней фактуры и тёплой терракотовой глазури внутри.',
+      },
+    ];
+
+    // State
+    let cart = [];
+    let currentCategory = 'all';
+
+    // Format KZT currency
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+    }
+
+    // Toast helper
+    let toastTimer;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      banner.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    /**
+     * 4. RENDER FEATURED AUTHORS
+     */
+    function renderFeaturedAuthors() {
+      const grid = document.getElementById('featuredAuthorsGrid');
+      if (!grid) return;
+
+      grid.innerHTML = AUTHORS.map(
+        (author) => `
+        <article
+          data-author-id="${author.id}"
+          class="author-card art-card group cursor-pointer flex flex-col"
+        >
+          <div class="relative w-full aspect-[4/3] rounded-[16px] overflow-hidden bg-[#E7DED3] border border-paper-border">
+            <canvas
+              data-art-type="${author.artType}"
+              width="480"
+              height="360"
+              class="w-full h-full object-cover block"
+            ></canvas>
+            <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors"></div>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-paper/90 backdrop-blur-xs text-[11.5px] font-medium text-ink">
+              ${author.city}
+            </span>
+          </div>
+          <div class="pt-3.5 px-0.5 flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-[16px] text-ink group-hover:text-terracotta transition-colors">
+                ${author.name}
+              </h3>
+              <p class="text-[13px] text-ink-muted mt-0.5">
+                ${author.medium} · ${author.worksCount} работ
+              </p>
+            </div>
+            <span class="mt-1 text-ink group-hover:text-terracotta group-hover:translate-x-0.5 transition-all" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </div>
+        </article>
+      `
+      ).join('');
+
+      grid.querySelectorAll('canvas[data-art-type]').forEach((c) => {
+        paintArtworkToCanvas(c, c.dataset.artType);
+      });
+
+      grid.querySelectorAll('.author-card').forEach((card) => {
+        card.addEventListener('click', () => openAuthorPortfolio(card.dataset.authorId));
+      });
+    }
+
+    /**
+     * 5. RENDER CATALOG ITEMS
+     */
+    function renderCatalog(category = 'all') {
+      const grid = document.getElementById('catalogGrid');
+      if (!grid) return;
+
+      const filtered =
+        category === 'all'
+          ? CATALOG_ITEMS
+          : CATALOG_ITEMS.filter((item) => item.category === category);
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+        <article class="art-card rounded-[18px] bg-paper-hero/75 border border-paper-border p-3.5 flex flex-col justify-between">
+          <div>
+            <div
+              data-work-id="${item.id}"
+              class="quick-view-trigger relative w-full aspect-[4/3] rounded-[13px] overflow-hidden bg-[#E5DDD3] cursor-pointer mb-3.5"
+            >
+              <canvas
+                data-art-type="${item.artType}"
+                width="440"
+                height="330"
+                class="w-full h-full object-cover block"
+              ></canvas>
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-paper/90 text-[11px] font-medium text-ink">
+                ${item.categoryLabel}
+              </span>
+            </div>
+
+            <div class="px-1">
+              <div class="text-[12.5px] text-ink-muted">${item.artist} · ${item.city}</div>
+              <h3
+                data-work-id="${item.id}"
+                class="quick-view-trigger font-display font-bold text-[15.5px] text-ink hover:text-terracotta transition-colors cursor-pointer mt-0.5 line-clamp-1"
+              >
+                ${item.title}
+              </h3>
+              <p class="text-[12px] text-ink-muted/85 mt-1 line-clamp-1">${item.dimensions}</p>
+            </div>
+          </div>
+
+          <div class="px-1 pt-4 mt-3 border-t border-paper-border flex items-center justify-between gap-2">
+            <span class="font-display font-bold text-[15px] text-ink">${formatPrice(item.price)}</span>
+            <button
+              type="button"
+              data-add-id="${item.id}"
+              class="add-to-cart-btn btn-pill border-[1.5px] border-ink text-ink hover:bg-ink hover:text-[#F5EFE8] px-3.5 py-1.5 text-[12px] font-medium cursor-pointer"
+            >
+              В корзину
+            </button>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+
+      grid.querySelectorAll('canvas[data-art-type]').forEach((c) => {
+        paintArtworkToCanvas(c, c.dataset.artType);
+      });
+
+      grid.querySelectorAll('.quick-view-trigger').forEach((el) => {
+        el.addEventListener('click', () => openArtworkQuickView(el.dataset.workId));
+      });
+
+      grid.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart(btn.dataset.addId);
+        });
+      });
+    }
+
+    /**
+     * 6. MODAL CONTROLLERS (Author Portfolio, Artwork Quick-View)
+     */
+    function openAuthorPortfolio(authorId) {
+      const author = AUTHORS.find((a) => a.id === authorId);
+      if (!author) return;
+      const authorWorks = CATALOG_ITEMS.filter((w) => w.artist === author.name);
+
+      const body = document.getElementById('authorModalBody');
+      body.innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-6 items-start mb-6">
+          <div class="w-full sm:w-44 aspect-[4/3] rounded-[14px] overflow-hidden border border-paper-border shrink-0">
+            <canvas id="modalAuthorCanvas" width="360" height="270" class="w-full h-full object-cover"></canvas>
+          </div>
+          <div class="pr-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-terracotta/12 text-terracotta text-[12px] font-semibold mb-2">
+              ${author.city} · ${author.medium}
+            </span>
+            <h3 class="font-display font-extrabold text-[24px] sm:text-[28px] tracking-[-0.02em] text-ink">
+              ${author.name}
+            </h3>
+            <p class="text-[14px] leading-[1.55] text-ink-muted mt-2.5">
+              ${author.bio}
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-paper-border pt-5 mb-6">
+          <h4 class="font-display font-bold text-[15px] text-ink mb-2.5">Выставки и резиденции</h4>
+          <ul class="space-y-1.5 text-[13.5px] text-ink-muted">
+            ${author.exhibitions.map((ex) => `<li>• ${ex}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="border-t border-paper-border pt-5">
+          <h4 class="font-display font-bold text-[15px] text-ink mb-3">Доступные работы автора (${authorWorks.length})</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${authorWorks
+              .map(
+                (w) => `
+              <div class="rounded-[14px] bg-paper-hero border border-paper-border p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-[14px] text-ink">${w.title}</div>
+                  <div class="text-[12px] text-ink-muted mt-0.5">${w.dimensions}</div>
+                  <div class="font-bold text-[14px] text-terracotta mt-1.5">${formatPrice(w.price)}</div>
+                </div>
+                <button
+                  type="button"
+                  onclick="addToCart('${w.id}')"
+                  class="btn-pill bg-ink text-[#F5EFE8] hover:bg-terracotta px-3.5 py-2 text-[12px] font-medium shrink-0 cursor-pointer"
+                >
+                  Купить
+                </button>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('authorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      paintArtworkToCanvas(document.getElementById('modalAuthorCanvas'), author.artType);
+    }
+
+    function openArtworkQuickView(workId) {
+      const item = CATALOG_ITEMS.find((w) => w.id === workId);
+      if (!item) return;
+
+      const body = document.getElementById('artworkModalBody');
+      body.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+          <div class="sm:col-span-6 aspect-[4/3] rounded-[16px] overflow-hidden border border-paper-border">
+            <canvas id="quickViewCanvas" width="480" height="360" class="w-full h-full object-cover"></canvas>
+          </div>
+          <div class="sm:col-span-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-ink/8 text-ink text-[12px] font-medium mb-2">
+              ${item.categoryLabel} · ${item.city}
+            </span>
+            <h3 class="font-display font-extrabold text-[22px] leading-tight text-ink">
+              ${item.title}
+            </h3>
+            <p class="text-[14px] font-medium text-terracotta mt-1">${item.artist}</p>
+            <p class="text-[13.5px] leading-[1.55] text-ink-muted mt-3">
+              ${item.description}
+            </p>
+            <div class="text-[12.5px] text-ink-muted mt-3 pt-3 border-t border-paper-border">
+              Характеристики: <span class="text-ink font-medium">${item.dimensions}</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 mt-5 pt-4 border-t border-paper-border">
+              <div class="font-display font-extrabold text-[20px] text-ink">${formatPrice(item.price)}</div>
+              <button
+                type="button"
+                onclick="addToCart('${item.id}'); document.getElementById('artworkModal').classList.add('hidden');"
+                class="btn-pill bg-ink text-[#F5EFE8] hover:bg-terracotta px-5 py-2.5 text-[13px] font-medium cursor-pointer"
+              >
+                Добавить в корзину
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('artworkModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      paintArtworkToCanvas(document.getElementById('quickViewCanvas'), item.artType);
+    }
+
+    /**
+     * 7. SHOPPING CART LOGIC
+     */
+    function addToCart(workId) {
+      const item = CATALOG_ITEMS.find((w) => w.id === workId);
+      if (!item) return;
+
+      const existing = cart.find((c) => c.id === workId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`«${item.title}» добавлено в корзину`);
+    }
+
+    function removeFromCart(workId) {
+      cart = cart.filter((c) => c.id !== workId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const list = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotalAmount');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      if (totalCount > 0) {
+        badge.textContent = totalCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      totalEl.textContent = formatPrice(totalSum);
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-ink-muted">
+            <p class="text-[15px] font-medium text-ink">Корзина пока пуста</p>
+            <p class="text-[13px] mt-1 max-w-[240px]">Выберите понравившуюся работу или авторский мерч в каталоге.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart
+        .map(
+          (item) => `
+        <div class="rounded-[14px] bg-paper-hero border border-paper-border p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-[14px] text-ink">${item.title}</div>
+            <div class="text-[12px] text-ink-muted">${item.artist} · ${item.qty} шт.</div>
+            <div class="font-bold text-[13.5px] text-terracotta mt-1">${formatPrice(item.price * item.qty)}</div>
+          </div>
+          <button
+            type="button"
+            onclick="removeFromCart('${item.id}')"
+            class="text-[12px] text-ink-muted hover:text-ink underline cursor-pointer"
+          >
+            Удалить
+          </button>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    /**
+     * 8. LIVE SEARCH OVERLAY
+     */
+    function renderSearchResults(query = '') {
+      const container = document.getElementById('searchResults');
+      const q = query.trim().toLowerCase();
+
+      const matchedAuthors = AUTHORS.filter(
+        (a) =>
+          !q ||
+          a.name.toLowerCase().includes(q) ||
+          a.city.toLowerCase().includes(q) ||
+          a.medium.toLowerCase().includes(q)
+      );
+
+      const matchedWorks = CATALOG_ITEMS.filter(
+        (w) =>
+          !q ||
+          w.title.toLowerCase().includes(q) ||
+          w.artist.toLowerCase().includes(q) ||
+          w.city.toLowerCase().includes(q) ||
+          w.categoryLabel.toLowerCase().includes(q)
+      );
+
+      if (matchedAuthors.length === 0 && matchedWorks.length === 0) {
+        container.innerHTML = `<p class="text-[14px] text-ink-muted py-4 text-center">Ничего не найдено по запросу «${query}»</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        ${
+          matchedAuthors.length > 0
+            ? `<div>
+                <div class="text-[11.5px] font-semibold uppercase tracking-wider text-ink-muted mb-2">Авторы</div>
+                <div class="space-y-1.5">
+                  ${matchedAuthors
+                    .map(
+                      (a) => `
+                    <button type="button" data-search-author="${a.id}" class="w-full text-left px-3.5 py-2.5 rounded-[12px] hover:bg-paper-hero flex items-center justify-between transition-colors cursor-pointer">
+                      <div>
+                        <div class="font-bold text-[14px] text-ink">${a.name}</div>
+                        <div class="text-[12px] text-ink-muted">${a.city} · ${a.medium}</div>
+                      </div>
+                      <span class="text-[12.5px] font-medium text-terracotta">Портфолио →</span>
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : ''
+        }
+        ${
+          matchedWorks.length > 0
+            ? `<div class="pt-2">
+                <div class="text-[11.5px] font-semibold uppercase tracking-wider text-ink-muted mb-2">Работы и мерч</div>
+                <div class="space-y-1.5">
+                  ${matchedWorks
+                    .slice(0, 4)
+                    .map(
+                      (w) => `
+                    <button type="button" data-search-work="${w.id}" class="w-full text-left px-3.5 py-2.5 rounded-[12px] hover:bg-paper-hero flex items-center justify-between transition-colors cursor-pointer">
+                      <div>
+                        <div class="font-bold text-[14px] text-ink">${w.title}</div>
+                        <div class="text-[12px] text-ink-muted">${w.artist}</div>
+                      </div>
+                      <span class="text-[13px] font-bold text-ink">${formatPrice(w.price)}</span>
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>`
+            : ''
+        }
+      `;
+
+      container.querySelectorAll('[data-search-author]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('searchModal').classList.add('hidden');
+          openAuthorPortfolio(btn.dataset.searchAuthor);
+        });
+      });
+
+      container.querySelectorAll('[data-search-work]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('searchModal').classList.add('hidden');
+          openArtworkQuickView(btn.dataset.searchWork);
+        });
+      });
+    }
+
+    /**
+     * 9. AUTH / AUTHOR APPLICATION / MARKET RSVP MODAL
+     */
+    function openCustomFormModal(mode, extraTitle = '') {
+      const modal = document.getElementById('authModal');
+      const body = document.getElementById('authModalBody');
+
+      if (mode === 'login') {
+        body.innerHTML = `
+          <span class="text-[12px] font-semibold uppercase tracking-wider text-terracotta">Личный кабинет</span>
+          <h3 class="font-display font-extrabold text-[24px] text-ink mt-1">Войти в ӨНЕР</h3>
+          <p class="text-[13.5px] text-ink-muted mt-1.5 mb-5">Для авторов, коллекционеров и гостей арт-маркетов.</p>
+          <form id="dynamicModalForm" class="space-y-3.5">
+            <div>
+              <label class="block text-[12.5px] font-medium text-ink mb-1">Электронная почта</label>
+              <input type="email" required placeholder="name@example.kz" class="w-full rounded-[12px] bg-paper-hero border border-paper-border px-4 py-2.5 text-[14px] focus:outline-none focus:border-ink" />
+            </div>
+            <div>
+              <label class="block text-[12.5px] font-medium text-ink mb-1">Пароль</label>
+              <input type="password" required placeholder="••••••••" class="w-full rounded-[12px] bg-paper-hero border border-paper-border px-4 py-2.5 text-[14px] focus:outline-none focus:border-ink" />
+            </div>
+            <button type="submit" class="btn-pill w-full bg-ink text-[#F5EFE8] hover:bg-terracotta py-3 text-[14px] font-medium mt-2 cursor-pointer">
+              Войти
+            </button>
+          </form>
+        `;
+      } else if (mode === 'apply') {
+        body.innerHTML = `
+          <span class="text-[12px] font-semibold uppercase tracking-wider text-terracotta">Резиденция авторов</span>
+          <h3 class="font-display font-extrabold text-[23px] text-ink mt-1">Стать автором ӨНЕР</h3>
+          <p class="text-[13.5px] text-ink-muted mt-1.5 mb-5">Расскажите о себе и прикрепите ссылку на портфолио.</p>
+          <form id="dynamicModalForm" class="space-y-3.5">
+            <div>
+              <label class="block text-[12.5px] font-medium text-ink mb-1">Имя и фамилия</label>
+              <input type="text" required placeholder="Айдана Нурланова" class="w-full rounded-[12px] bg-paper-hero border border-paper-border px-4 py-2.5 text-[14px] focus:outline-none focus:border-ink" />
+            </div>
+            <div>
+              <label class="block text-[12.5px] font-medium text-ink mb-1">Город и направление</label>
+              <input type="text" required placeholder="Алматы · Керамика / Живопись" class="w-full rounded-[12px] bg-paper-hero border border-paper-border px-4 py-2.5 text-[14px] focus:outline-none focus:border-ink" />
+            </div>
+            <div>
+              <label class="block text-[12.5px] font-medium text-ink mb-1">Ссылка на портфолио или Instagram</label>
+              <input type="text" required placeholder="instagram.com/..." class="w-full rounded-[12px] bg-paper-hero border border-paper-border px-4 py-2.5 text-[14px] focus:outline-none focus:border-ink" />
+            </div>
+            <button type="submit" class="btn-pill w-full bg-ink text-[#F5EFE8] hover:bg-terracotta py-3 text-[14px] font-medium mt-2 cursor-pointer">
+              Отправить заявку
+            </button>
+          </form>
+        `;
+      } else {
+        body.innerHTML = `
+          <span class="text-[12px] font-semibold uppercase tracking-wider text-terracotta">Регистрация гостя</span>
+          <h3 class="font-display font-extrabold text-[22px] text-ink mt-1">${extraTitle}</h3>
+          <p class="text-[13.5px] text-ink-muted mt-1.5 mb-5">Мы отправим электронный билет и программу лектория на вашу почту.</p>
+          <form id="dynamicModalForm" class="space-y-3.5">
+            <div>
+              <label class="block text-[12.5px] font-medium text-ink mb-1">Ваше имя</label>
+              <input type="text" required placeholder="Ерлан" class="w-full rounded-[12px] bg-paper-hero border border-paper-border px-4 py-2.5 text-[14px] focus:outline-none focus:border-ink" />
+            </div>
+            <div>
+              <label class="block text-[12.5px] font-medium text-ink mb-1">Email для билета</label>
+              <input type="email" required placeholder="guest@example.kz" class="w-full rounded-[12px] bg-paper-hero border border-paper-border px-4 py-2.5 text-[14px] focus:outline-none focus:border-ink" />
+            </div>
+            <button type="submit" class="btn-pill w-full bg-ink text-[#F5EFE8] hover:bg-terracotta py-3 text-[14px] font-medium mt-2 cursor-pointer">
+              Получить бесплатный билет
+            </button>
+          </form>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('dynamicModalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (mode === 'login') showToast('Добро пожаловать в кабинет автора ӨНЕР');
+        else if (mode === 'apply') showToast('Заявка принята! Кураторы свяжутся с вами в течение 3 дней');
+        else showToast('Билет на арт-маркет успешно оформлен!');
+      });
+    }
+
+    /**
+     * 10. INITIALIZATION & EVENT WIRING
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeroSculpture();
+      renderFeaturedAuthors();
+      renderCatalog('all');
+      updateCartUI();
+
+      // Catalog Filter Pills
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach((b) => {
+            b.classList.remove('bg-ink', 'text-[#F5EFE8]', 'border-ink');
+            b.classList.add('bg-transparent', 'text-ink', 'border-ink/30');
+          });
+          btn.classList.remove('bg-transparent', 'text-ink', 'border-ink/30');
+          btn.classList.add('bg-ink', 'text-[#F5EFE8]', 'border-ink');
+          currentCategory = btn.dataset.category;
+          renderCatalog(currentCategory);
+        });
+      });
+
+      // "Смотреть все →" button scrolls smoothly to catalog
+      document.getElementById('viewAllAuthorsBtn').addEventListener('click', () => {
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Search Modal
+      const searchModal = document.getElementById('searchModal');
+      const searchInput = document.getElementById('searchInput');
+      document.getElementById('openSearchBtn').addEventListener('click', () => {
+        searchModal.classList.remove('hidden');
+        searchModal.classList.add('flex');
+        renderSearchResults('');
+        setTimeout(() => searchInput.focus(), 50);
+      });
+      document.getElementById('closeSearchBtn').addEventListener('click', () => {
+        searchModal.classList.add('hidden');
+        searchModal.classList.remove('flex');
+      });
+      searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+      // Cart Drawer
+      const cartDrawer = document.getElementById('cartDrawer');
+      document.getElementById('openCartBtn').addEventListener('click', () => {
+        cartDrawer.classList.remove('hidden');
+        cartDrawer.classList.add('flex');
+      });
+      document.getElementById('closeCartBtn').addEventListener('click', () => {
+        cartDrawer.classList.add('hidden');
+        cartDrawer.classList.remove('flex');
+      });
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        cart = [];
+        updateCartUI();
+        cartDrawer.classList.add('hidden');
+        cartDrawer.classList.remove('flex');
+        showToast('Заказ оформлен! Авторы получат уведомление о покупке');
+      });
+
+      // Login & Apply Modals
+      document.getElementById('openLoginBtn').addEventListener('click', () => openCustomFormModal('login'));
+      document.getElementById('mobileLoginBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenuDrawer').classList.add('hidden');
+        openCustomFormModal('login');
+      });
+      document.getElementById('openApplyModalBtn').addEventListener('click', () => openCustomFormModal('apply'));
+
+      // Market RSVP Buttons
+      document.querySelectorAll('.market-rsvp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openCustomFormModal('market', btn.dataset.market));
+      });
+
+      // Close Modals
+      document.getElementById('closeAuthorModalBtn').addEventListener('click', () => {
+        document.getElementById('authorModal').classList.add('hidden');
+      });
+      document.getElementById('closeArtworkModalBtn').addEventListener('click', () => {
+        document.getElementById('artworkModal').classList.add('hidden');
+      });
+      document.getElementById('closeAuthModalBtn').addEventListener('click', () => {
+        document.getElementById('authModal').classList.add('hidden');
+      });
+
+      // Mobile Navigation Drawer
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      document.getElementById('openMobileMenuBtn').addEventListener('click', () => {
+        mobileDrawer.classList.remove('hidden');
+      });
+      document.getElementById('closeMobileMenuBtn').addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      // Close modals when clicking outside backdrop
+      [searchModal, document.getElementById('authorModal'), document.getElementById('artworkModal'), cartDrawer, document.getElementById('authModal'), mobileDrawer].forEach((overlay) => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
